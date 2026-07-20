@@ -1,0 +1,21 @@
+import type { NextConfig } from "next";
+
+const isGitHubPages = process.env.GITHUB_PAGES === "true";
+const repositoryName = process.env.GITHUB_REPOSITORY?.split("/")[1] ?? "";
+const isUserOrOrganizationSite = repositoryName.endsWith(".github.io");
+const githubBasePath =
+  isGitHubPages && repositoryName && !isUserOrOrganizationSite
+    ? `/${repositoryName}`
+    : "";
+
+const nextConfig: NextConfig = {
+  output: isGitHubPages ? "export" : undefined,
+  basePath: githubBasePath,
+  assetPrefix: githubBasePath || undefined,
+  trailingSlash: isGitHubPages,
+  images: {
+    unoptimized: true,
+  },
+};
+
+export default nextConfig;
